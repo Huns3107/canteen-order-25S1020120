@@ -52,9 +52,39 @@ def xem_gio_hang():
     return tong_tien
 
 
+def _tinh_tong_tien_gio():
+    """Tính tổng tiền các món hiện có trong giỏ hàng (chưa gồm phí đóng gói)."""
+    tong_tien = 0
+    for ma_mon, so_luong in gio_hang.items():
+        thong_tin_mon = _tim_mon(ma_mon)
+        if thong_tin_mon is not None:
+            tong_tien += thong_tin_mon["gia"] * so_luong
+    return tong_tien
+
+
 def thanh_toan(tien_khach_dua):
-    pass
+    """Thanh toán giỏ hàng gồm phí đóng gói; trả về tiền thừa hoặc -1 nếu thất bại."""
+    if not gio_hang:
+        return -1
+
+    so_tien_phai_tra = _tinh_tong_tien_gio() + PHI_DONG_GOI
+    if tien_khach_dua < so_tien_phai_tra:
+        return -1
+
+    for ma_mon, so_luong in gio_hang.items():
+        thong_tin_mon = _tim_mon(ma_mon)
+        if thong_tin_mon is not None:
+            thong_tin_mon["con_lai"] -= so_luong
+
+    gio_hang.clear()
+    return tien_khach_dua - so_tien_phai_tra
 
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
+    them_vao_gio("M01", 2)
+    them_vao_gio("M03", 1)
+    tong_tien = xem_gio_hang()
+    print(f"Tổng tiền món: {tong_tien}đ (Phí đóng gói: {PHI_DONG_GOI}đ)")
+    tien_thua = thanh_toan(50000)
+    print(f"Tiền thừa: {tien_thua}đ")
