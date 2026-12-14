@@ -18,12 +18,19 @@ def _tim_mon(ma_mon):
 
 
 def them_vao_gio(ma_mon, so_luong):
-    """Thêm món vào giỏ hàng hoặc cộng thêm số lượng nếu đã có."""
+    """Thêm món vào giỏ hàng nếu món tồn tại và không vượt quá số còn lại."""
+    if so_luong <= 0:
+        return False
+
     thong_tin_mon = _tim_mon(ma_mon)
     if thong_tin_mon is None:
         return False
 
-    gio_hang[ma_mon] = gio_hang.get(ma_mon, 0) + so_luong
+    so_luong_moi = gio_hang.get(ma_mon, 0) + so_luong
+    if so_luong_moi > thong_tin_mon["con_lai"]:
+        return False
+
+    gio_hang[ma_mon] = so_luong_moi
     return True
 
 
