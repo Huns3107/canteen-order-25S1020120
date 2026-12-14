@@ -37,6 +37,7 @@ def them_vao_gio(ma_mon, so_luong):
 def xem_gio_hang():
     """Hiển thị các món trong giỏ hàng và trả về tổng tiền (chưa gồm phí đóng gói)."""
     if not gio_hang:
+        print("Giỏ hàng trống.")
         return 0
 
     tong_tien = 0
@@ -45,6 +46,7 @@ def xem_gio_hang():
         if thong_tin_mon is None:
             continue
         thanh_tien = thong_tin_mon["gia"] * so_luong
+        print(f"{thong_tin_mon['ten']} - SL: {so_luong} - Thành tiền: {thanh_tien}đ")
         tong_tien += thanh_tien
 
     return tong_tien
