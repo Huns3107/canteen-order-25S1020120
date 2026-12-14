@@ -9,8 +9,29 @@ mon = [
 gio_hang = {}  # mã món -> số lượng trong giỏ
 
 
+def _tim_mon(ma_mon):
+    """Tìm và trả về thông tin món theo mã món, hoặc None nếu không tồn tại."""
+    for item in mon:
+        if item["ma"] == ma_mon:
+            return item
+    return None
+
+
 def them_vao_gio(ma_mon, so_luong):
-    pass
+    """Thêm món vào giỏ hàng nếu món tồn tại và không vượt quá số còn lại."""
+    if so_luong <= 0:
+        return False
+
+    thong_tin_mon = _tim_mon(ma_mon)
+    if thong_tin_mon is None:
+        return False
+
+    so_luong_moi = gio_hang.get(ma_mon, 0) + so_luong
+    if so_luong_moi > thong_tin_mon["con_lai"]:
+        return False
+
+    gio_hang[ma_mon] = so_luong_moi
+    return True
 
 
 def xem_gio_hang():
